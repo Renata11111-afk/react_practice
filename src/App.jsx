@@ -8,14 +8,12 @@ import usersFromServer from './api/users';
 import categoriesFromServer from './api/categories';
 import productsFromServer from './api/products';
 
-const products = productsFromServer.map((product) => {
+const products = productsFromServer.map(product => {
   const category = categoriesFromServer.find(
     cat => cat.id === product.categoryId,
   );
 
-  const user = usersFromServer.find(
-    u => u.id === category.ownerId,
-  );
+  const user = usersFromServer.find(u => u.id === category.ownerId);
 
   return {
     ...product,
@@ -28,14 +26,11 @@ export const App = () => {
   const [selectedUserId, setSelectedUserId] = useState(null);
   const [query, setQuery] = useState('');
 
-  const filteredProducts = products.filter((product) => {
-    const findsUser = selectedUserId === null
-      ? true
-      : product.user.id === selectedUserId;
+  const filteredProducts = products.filter(product => {
+    const findsUser =
+      selectedUserId === null ? true : product.user.id === selectedUserId;
 
-    const findsQuery = product.name
-      .toLowerCase()
-      .includes(query.toLowerCase());
+    const findsQuery = product.name.toLowerCase().includes(query.toLowerCase());
 
     return findsUser && findsQuery;
   });
@@ -65,7 +60,7 @@ export const App = () => {
                   data-cy="FilterUser"
                   href="#/"
                   className={cn({
-                    'is-active': selectedUserId === user.id
+                    'is-active': selectedUserId === user.id,
                   })}
                   onClick={() => setSelectedUserId(user.id)}
                 >
@@ -82,7 +77,7 @@ export const App = () => {
                   className="input"
                   placeholder="Search"
                   value={query}
-                  onChange={(event) => setQuery(event.target.value)}
+                  onChange={event => setQuery(event.target.value)}
                 />
 
                 <span className="icon is-left">
@@ -120,11 +115,7 @@ export const App = () => {
                 Category 1
               </a>
 
-              <a
-                data-cy="Category"
-                className="button mr-2 my-1"
-                href="#/"
-              >
+              <a data-cy="Category" className="button mr-2 my-1" href="#/">
                 Category 2
               </a>
 
@@ -135,11 +126,7 @@ export const App = () => {
               >
                 Category 3
               </a>
-              <a
-                data-cy="Category"
-                className="button mr-2 my-1"
-                href="#/"
-              >
+              <a data-cy="Category" className="button mr-2 my-1" href="#/">
                 Category 4
               </a>
             </div>
@@ -176,7 +163,6 @@ export const App = () => {
                 <th>
                   <span className="is-flex is-flex-wrap-nowrap">
                     ID
-
                     <a href="#/">
                       <span className="icon">
                         <i data-cy="SortIcon" className="fas fa-sort" />
@@ -188,7 +174,6 @@ export const App = () => {
                 <th>
                   <span className="is-flex is-flex-wrap-nowrap">
                     Product
-
                     <a href="#/">
                       <span className="icon">
                         <i data-cy="SortIcon" className="fas fa-sort-down" />
@@ -200,7 +185,6 @@ export const App = () => {
                 <th>
                   <span className="is-flex is-flex-wrap-nowrap">
                     Category
-
                     <a href="#/">
                       <span className="icon">
                         <i data-cy="SortIcon" className="fas fa-sort-up" />
@@ -212,7 +196,6 @@ export const App = () => {
                 <th>
                   <span className="is-flex is-flex-wrap-nowrap">
                     User
-
                     <a href="#/">
                       <span className="icon">
                         <i data-cy="SortIcon" className="fas fa-sort" />
@@ -225,17 +208,12 @@ export const App = () => {
 
             <tbody>
               {filteredProducts.map(product => (
-                <tr
-                  data-cy="Product"
-                  key={product.id}
-                >
+                <tr data-cy="Product" key={product.id}>
                   <td className="has-text-weight-bold" data-cy="ProductId">
                     {product.id}
                   </td>
 
-                  <td data-cy="ProductName">
-                    {product.name}
-                  </td>
+                  <td data-cy="ProductName">{product.name}</td>
 
                   <td data-cy="ProductCategory">
                     {product.category.icon} - {product.category.title}
@@ -257,6 +235,5 @@ export const App = () => {
         </div>
       </div>
     </div>
-  )
-}
-
+  );
+};
